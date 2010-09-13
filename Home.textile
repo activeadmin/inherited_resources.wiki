@@ -311,8 +311,7 @@ h2. URL Helpers
 
 When you use InheritedResources it creates some URL helpers. And they handle everything for you.
 
-<pre><code>
-   # /posts/1/comments
+<pre><code>   # /posts/1/comments
    resource_url          # => /posts/1/comments/#{@comment.to_param}
    resource_url(comment) # => /posts/1/comments/#{comment.to_param}
    new_resource_url      # => /posts/1/comments/new
