@@ -37,70 +37,72 @@ version or use the fix which ships with InheritedResources:
 h2. Basic Usage
 
 To use Inherited Resources you just have to inherit (duh) it:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
    end
-
+</code></pre>
 And all actions are defined and working, check it! Your projects collection
 (in the index action) is still available in the instance variable @projects
 and your project resource (all other actions) is available as @ project.
 
 The next step is to define which mime types this controller provides:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      respond_to :html, :xml, :json
    end
-
+</code></pre>
 You can also specify them based per action:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      respond_to :html, :xml, :json
      respond_to :js, :only => :create
      respond_to :iphone, :except => [ :edit, :update ]
    end
-
+</code></pre>
 For each request, it first checkes if the "controller/action.format" file is
 available (for example "projects/create.xml") and if it's not, it checks if
 the resource respond to :to_format (in this case, :to_xml). Otherwise returns 404.
 
 Another option is to specify which actions the controller will inherit from
 the InheritedResources::Base:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      actions :index, :show, :new, :create
    end
-
+</code></pre>
 Or:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      actions :all, :except => [ :edit, :update, :destroy ]
    end
-
+</code></pre>
 In your views, you will get the following helpers:
-
+<pre><code>
    resource        #=> @project
    collection      #=> @projects
    resource_class  #=> Project
-
+</code></pre>
 As you might expect, collection (@projects instance variable) is only available
 on index actions.
 
 If for some reason you cannot inherit from InheritedResources::Base, you can
 call inherit_resources or resource_controller in your controller class scope:
-
+<pre><code>
   class AccountsController < ApplicationController
     inherit_resources # or resource_controller
   end
+</code></pre>
 
 h2. Overwriting defaults
 
 Whenever you inherit from InheritedResources, several defaults are assumed.
 For example you can have an AccountsController to account management while the
 resource is an User:
-
+<pre><code>
    class AccountsController < InheritedResources::Base
      defaults :resource_class => User, :collection_name, 'users', :instance_name => 'user'
    end
+</code></pre>
 
 In the case above, in your views you will have @users and @user variables, but
 the routes used will still be accounts_url and account_url. If you plan also to
@@ -108,10 +110,11 @@ change the routes, you can use :route_collection_name and :route_instance_name.
 
 Namespaced controllers work out of the box, but if you need to specify a
 different route prefix, you can do the following:
-
+<pre><code>
    class Administrators::PeopleController < InheritedResources::Base
      defaults :route_prefix => 'admin'
    end
+</code></pre>
 
 Then your named routes will be: 'admin_people_url', 'admin_person_url' instead
 of 'administrators_people_url' and 'administrators_person_url'.
@@ -120,13 +123,14 @@ If you want to customize how resources are retrieved you can overwrite
 collection and resource methods. The first is called on index action and the
 second on all other actions. Let's suppose you want to add pagination to your
 projects collection:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      protected
        def collection
          @projects ||= end_of_association_chain.paginate(params[:page]).all
        end
    end
+</code></pre>
 
 The end_of_association_chain returns your resource after nesting all associations
 and scopes (more about this below).
@@ -137,19 +141,20 @@ you have urls like "account/projects". In such cases, you have to do
 @current_user.projects.find or @current_user.projects.build in your actions.
 
 You can deal with it just doing:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      protected
        def begin_of_association_chain
          @current_user
        end
    end
+</code></pre>
 
 h2. Overwriting actions
 
 Let's suppose that after destroying a project you want to redirect to your
 root url instead of redirecting to projects url. You just have to do:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      def destroy
        super do |format|
@@ -157,13 +162,14 @@ root url instead of redirecting to projects url. You just have to do:
        end
      end
    end
+</code></pre>
 
 You are opening your action and giving the parent action a new behavior. No
 tricks, no DSL, just Ruby.
 
 On the other hand, I have to agree that calling super is not very readable.
 That's why all methods have aliases. So this is equivalent:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      def destroy
        destroy! do |format|
@@ -171,21 +177,22 @@ That's why all methods have aliases. So this is equivalent:
        end
      end
    end
+</code></pre>
 
 Even more, since most of the times when you change a create, update or destroy
 action is because you want to to change to where it redirects, a shortcut is
 provided. So you can do:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      def destroy
        destroy!{ root_url }
      end
    end
-
+</code></pre>
 
 Now let's suppose that before create a project you have to do something special
 but you don't want to create a before filter for it:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      def create
        @project = Project.new(params[:project])
@@ -193,6 +200,7 @@ but you don't want to create a before filter for it:
        create!
      end
    end
+</code></pre>
 
 Yes, that simple! The nice part is since you already set the instance variable
 @project, it will not build a project again.
@@ -202,7 +210,7 @@ blocks". Let's suppose that when we update our project, in case of failure, we
 want to redirect to the project url instead of re-rendering the edit template.
 
 Our first attempt to do this would be:
-
+<pre><code>
    class ProjectsController < InheritedResources::Base
      def update
        update! do |format|
@@ -212,9 +220,11 @@ Our first attempt to do this would be:
        end
      end
    end
+</code></pre>
 
 Looks to verbose, right? We can actually do:
 
+<pre><code>
    class ProjectsController < InheritedResources::Base
      def update
        update! do |success, failure|
@@ -222,6 +232,7 @@ Looks to verbose, right? We can actually do:
        end
      end
    end
+</code></pre>
 
 Much better! So explaining everything: when you give a block which expects one
 argument it will be executed in both scenarios: success and failure. But If you
@@ -233,15 +244,17 @@ h2. Flash messages and I18n
 
 Flash messages are powered by I18n api. It checks for messages in the following
 order:
-
+<pre><code>
    flash.controller_name.action_name.status
    flash.actions.action_name.status
+</code></pre>
 
 If none is available, a default message in english set. In a create action
 on projects controller, it will search for:
-
+<pre><code>
    flash.projects.create.status
    flash.actions.create.status
+</code></pre>
 
 The status can be :notice (when the object can be created, updated
 or destroyed with success) or :error (when the objecy cannot be created
@@ -249,29 +262,32 @@ or updated).
 
 Those messages are interpolated by using the resource class human name, which 
 is also localized and it means you can set:
-
+<pre><code>
    flash:
      actions:
        create:
          notice: "Hooray! {{resource_name}} was successfully created!"
+</code></pre>
 
 It will replace {{resource_name}} by the human name of the resource class,
 which is "Project" in this case.
 
 But sometimes, flash messages are not that simple. Sometimes you want to say
 the title of the project while updating a project. Well, that's easy also:
-
+<pre><code>
    flash:
      projects:
        update:
          notice: "Hooray! The project "{{project_title}}" was updated!"
+</code></pre>
 
 Since :project_title is not available for interpolation by default, you have
 to overwrite interpolation_options.
-
+<pre><code>
    def interpolation_options
      { :project_title => @project.title }
    end
+</code></pre>
 
 Then you will finally have:
 
@@ -279,37 +295,41 @@ Then you will finally have:
 
 By default, resource name is capitalized. If you want to make it lower case, you
 can add to your application controller:
-
+<pre><code>
    def interpolation_options
      { :resource_name => resource_class.human_name.downcase }
   end
+</code></pre>
 
 Finally, if your controller is namespaced, for example Admin::ProjectsController,
 the messages will be checked in the following order:
-
+<pre><code>
    flash.admin.projects.create.notice
    flash.admin.actions.create.notice
    flash.projects.create.notice
    flash.actions.create.notice
+</code></pre>
 
 h2. Has Scope
 
 InheritedResources tries to integrate nicely with your model. In order to do so,
 it also is named_scope fluent. Let's suppose our Project model with the scopes:
-
+<pre><code>
   class ProjectsController < ActiveRecord::Base
     named_scope :featured, :conditions => { :featured => true }
     named_scope :by_methodology, proc {|methodology| { :conditions => { :methodology => methodology } } }
     named_scope :limit, proc{|limit| :limit => limit.to_i }
   end
+</code></pre>
 
 Your controller:
-
+<pre><code>
   class ProjectsController < InheritedResources::Base
     has_scope :featured, :boolean => true, :only => :index
     has_scope :by_methodology
     has_scope :limit, :default => 10
   end
+</code></pre>
 
 Then for each request:
 
@@ -324,31 +344,33 @@ Then for each request:
 
 You can retrieve the current scopes in use with :current_scopes method.
 In the last case, it would return:
-
+<pre><code>
   { :featured => "true", :by_methodology => "agile", :limit => "20" }
+</code></pre>
 
 Finally, let's suppose you store on the session how many projects the user sees
 per page. In such cases, you can give a proc as default value:
-
+<pre><code>
    has_scope :limit, :default => proc{|c| c.session[:limit] || 10 }
+</code></pre>
 
 h2. Belongs to
 
 Finally, our Projects are going to get some Tasks. Then you create a
 TasksController and do:
-
+<pre><code>
    class TasksController < InheritedResources::Base
      belongs_to :project
    end
-
+</code></pre>
 belongs_to accepts several options to be able to configure the association.
 For example, if you want urls like /projects/:project_title/tasks, you can
 customize how InheritedResources find your projects:
-
+<pre><code>
    class TasksController < InheritedResources::Base
      belongs_to :project, :finder => :find_by_title!, :param => :project_title
    end
-
+</code></pre>
 It also accepts :route_name, :parent_class and :instance_name as options.
 Check the lib/inherited_resources/class_methods.rb for more.
 
@@ -357,26 +379,26 @@ h2. Nested belongs to
 Now, our Tasks get some Comments and you need to nest even deeper. Good
 practices says that you should never nest more than two resources, but sometimes
 you have to for security reasons. So this is an example of how you can do it:
-
+<pre><code>
    class CommentsController < InheritedResources::Base
      nested_belongs_to :project, :task
    end
-
+</code></pre>
 If you need to configure any of these belongs to, you can nested them using blocks:
-
+<pre><code>
    class CommentsController < InheritedResources::Base
      belongs_to :project, :finder => :find_by_title!, :param => :project_title do
        belongs_to :task
      end
    end
-
+</code></pre>
 Warning: calling several belongs_to is the same as nesting them:
-
+<pre><code>
    class CommentsConroller < InheritedResources::Base
      belongs_to :project
      belongs_to :task
    end
-
+</code></pre>
 In other words, the code above is the same as calling nested_belongs_to.
 
 h2. Polymorphic belongs to
@@ -384,20 +406,19 @@ h2. Polymorphic belongs to
 We can go even further. Let's suppose our Projects can now have Files, Messages
 and Tasks, and they are all commentable. In this case, the best solution is to
 use polymorphism:
-
+<pre><code>
    class CommentsController < InheritedResources::Base
-     belongs_to :task, :file, :message, :polymorphic => true
-     # polymorphic_belongs_to :task, :file, :message
+     belongs_to :task, :file, :message, :polymorphic => true # polymorphic_belongs_to :task, :file, :message
    end
-
+</code></pre>
 You can even use it with nested resources:
-
+<pre><code>
    class CommentsController < InheritedResources::Base
      belongs_to :project do
        belongs_to :task, :file, :message, :polymorphic => true
      end
    end
-
+</code></pre>
 The url in such cases can be:
 
    /project/1/task/13/comments
@@ -405,22 +426,21 @@ The url in such cases can be:
    /project/1/message/9/comments
 
 When using polymorphic associations, you get some free helpers:
-
+<pre><code>
    parent?         #=> true
    parent_type     #=> :task
    parent_class    #=> Task
    parent          #=> @task
-
+</code></pre>
 h2. Optional belongs to
 
 Later you decide to create a view to show all comments, independent if they belong
 to a task, file or message. You can reuse your polymorphic controller just doing:
-
+<pre><code>
   class ProjectsController < InheritedResources::Base
-    belongs_to :task, :file, :message, :optional => true
-    # optional_belongs_to :task, :file, :message
+    belongs_to :task, :file, :message, :optional => true # optional_belongs_to :task, :file, :message
   end
-
+</code></pre>
 This will handle all those urls properly:
 
   /comment/1
@@ -430,12 +450,12 @@ This will handle all those urls properly:
 
 This is treated as a special type of polymorphic associations, thus all helpers
 are available. As you expect, when no parent is found, the helpers return:
-
+<pre><code>
    parent?         #=> false
    parent_type     #=> nil
    parent_class    #=> nil
    parent          #=> nil
-
+</code></pre>
 h2. Singletons
 
 Now we are going to add manager to projects. We say that Manager is a singleton
@@ -444,12 +464,11 @@ has_one (or resource) in your routes.
 
 To declare an association as singleton, you just have to give the :singleton
 option.
-
+<pre><code>
    class ManagersController < InheritedResources::Base
-     belongs_to :project, :singleton => true
-     # singleton_belongs_to :project
+     belongs_to :project, :singleton => true   # singleton_belongs_to :project
    end
-
+</code></pre>
 It will deal with everything again and hide the action :index from you.
 
 h2. URL Helpers
@@ -480,12 +499,13 @@ And they handle everything for you. :)
    edit_resource_url          # => /users/#{@user.to_param}/edit
    edit_resource_url(user)    # => /users/#{user.to_param}/edit
    collection_url             # => /users</code></pre>
-
+</code></pre>
 Those urls helpers also accepts a hash as options, just as in named routes.
 
-<pre><code>   # /projects/1/tasks
+<pre><code>   
+   # /projects/1/tasks
    collection_url(:page => 1, :limit => 10) #=> /projects/1/tasks?page=1&limit=10</code></pre>
-
+</code></pre>
 Another nice thing is that those urls are not guessed during runtime. They are
 all created when your application is loaded (except for polymorphic
 associations, that relies on Rails polymorphic_url).
