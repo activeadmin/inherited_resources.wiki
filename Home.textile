@@ -1,6 +1,6 @@
 <h2>Inherited Resources</h2>
 License: MIT<br />
-Version: 0.7.1<br />
+Version: 0.7.2<br />
 
 h2. Description
 
@@ -267,7 +267,14 @@ Then you will finally have:
 
    "Hooray! The project "Plataforma" was updated!"
 
-If your controller is namespaced, for example Admin::ProjectsController, the
+By default, resource name is capitalized. If you want to make it lower case, you
+can add to your application controller:
+
+   def interpolation_options
+     { :resource_name => resource_class.human_name.downcase }
+  end
+
+Finally, if your controller is namespaced, for example Admin::ProjectsController, the
 messages will be checked in the following order:
 
    flash.admin.projects.create.notice
@@ -288,7 +295,7 @@ it also is named_scope fluent. Let's suppose our Project model with the scopes:
 
 Your controller:
 
-  class GraduationsController < InheritedResources::Base
+  class ProjectsController < InheritedResources::Base
     has_scope :featured, :boolean => true, :only => :index
     has_scope :by_methodology
     has_scope :limit, :default => 10
@@ -309,6 +316,11 @@ You can retrieve the current scopes in use with :current_scopes method.
 In the last case, it would return:
 
   { :featured => "true", :by_methodology => "agile", :limit => "20" }
+
+Finally, let's suppose you store on the session how many projects the user sees
+per page. In such cases, you can give a proc as default value:
+
+   has_scope :limit, :default => proc{|c| c.session[:limit] || 10 }
 
 h2. Belongs to
 
