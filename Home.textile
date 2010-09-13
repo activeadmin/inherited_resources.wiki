@@ -173,7 +173,8 @@ but you don't want to create a before filter for it:
        @project = Project.new(params[:project])
        @project.something_special!
        create!
-     end   end
+     end
+   end
 
 Yeap, that simple! The nice part is since you already set the instance variable
 @project, it will not do it again and overwrite your @project with something
