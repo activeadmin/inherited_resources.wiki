@@ -311,6 +311,7 @@ h2. URL Helpers
 
 When you use InheritedResources it creates some URL helpers. And they handle everything for you.
 
+<pre><code>
    # /posts/1/comments
    resource_url          # => /posts/1/comments/#{@comment.to_param}
    resource_url(comment) # => /posts/1/comments/#{comment.to_param}
@@ -331,6 +332,7 @@ When you use InheritedResources it creates some URL helpers. And they handle eve
    new_resource_url      # => /users/new
    edit_resource_url     # => /users/#{@user.to_param}/edit
    collection_url        # => /users
+</pre></code>
 
 The nice thing is that those urls are not guessed during runtime. They are all created when your application is loaded (except for polymorphic
  associations, that relies on Rails polymorphic_url).
