@@ -1,4 +1,5 @@
 h2. Inherited Resources
+
 Version: 0.7.2 / License: MIT
 
 h2. Description
