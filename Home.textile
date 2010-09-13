@@ -1,6 +1,6 @@
 <h2>Inherited Resources</h2>
 License: MIT<br />
-Version: 0.4.1<br />
+Version: 0.4.3<br />
 
 h2. Description
 
@@ -26,6 +26,15 @@ Install Inherited Resources is very easy. It is stored in GitHub, so just run
 If you want it as plugin, just do:
 
    script/plugin install git://github.com/josevalim/inherited_resources.git
+
+h2. rspec-rails <= 1.1.12 known bug
+
+InheritedResources has a known bug with rspec-rails when using blocks inside
+actions. This will be fixed in the next rspec release, but until it comes out,
+InheritedResources ships with a patch. To apply it, just put the line below on
+your @spec_helper.rb@ after loading rspec and rspec-rails:
+
+   require 'inherited_resources/spec'
 
 h2. Basic Usage
 
