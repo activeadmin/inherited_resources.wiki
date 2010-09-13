@@ -518,12 +518,3 @@ Those urls helpers also accepts a hash as options, just as in named routes.
 Another nice thing is that those urls are not guessed during runtime. They are
 all created when your application is loaded (except for polymorphic
 associations, that relies on Rails polymorphic_url).
-
-Bugs and Feedback
------------------
-
-If you discover any bugs, please send an e-mail to jose.valim@gmail.com
-If you just want to give some positive feedback or drop a line, that's fine too!
-
-Copyright (c) 2009 José Valim
-http://josevalim.blogspot.com/
