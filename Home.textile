@@ -436,7 +436,7 @@ h2. URL Helpers
 When you use InheritedResources it creates some URL helpers.
 And they handle everything for you. :)
 
-   # /posts/1/comments
+<pre><code>   # /posts/1/comments
    resource_url               # => /posts/1/comments/#{@comment.to_param}
    resource_url(comment)      # => /posts/1/comments/#{comment.to_param}
    new_resource_url           # => /posts/1/comments/new
@@ -458,7 +458,7 @@ And they handle everything for you. :)
    new_resource_url           # => /users/new
    edit_resource_url          # => /users/#{@user.to_param}/edit
    edit_resource_url(user)    # => /users/#{user.to_param}/edit
-   collection_url             # => /users
+   collection_url             # => /users</code></pre>
 
 Those urls helpers also accepts a hash as options, just as in named routes.
 
