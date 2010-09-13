@@ -1,29 +1,25 @@
 <h2>Inherited Resources</h2>
-License: MIT<br />
-Version: 0.7.2<br />
+License: MIT
+Version: 0.7.2
 
 h2. Description
 
-Inherited Resources speeds up development by making your controllers inherit
-all restful actions so you just have to focus on what is important. It makes
-your controllers more powerful and cleaner at the same time.
+Inherited Resources speeds up development by making your controllers inherit all restful actions so you just have to focus on what is important. It makes your controllers more powerful and cleaner at the same time.
 
-Plus, making your controllers follow a pattern, it helps you to write better
-code by following fat models and skinny controllers convention.
+Plus, making your controllers follow a pattern, it helps you to write better code by following fat models and skinny controllers convention.
 
 Inherited Resources is tested and compatible with Rails 2.2.x and Rails 2.3.x.
 
 h2. Installation
 
-Install Inherited Resources is very easy. It is stored in GitHub, so just run
-the following:
+Install Inherited Resources is very easy. It is stored in GitHub, so just run the following:
 
-   gem sources -a http://gems.github.com
-   sudo gem install josevalim-inherited_resources
+<pre><code>   gem sources -a http://gems.github.com
+   sudo gem install josevalim-inherited_resources</code></pre>
 
 If you want it as plugin, just do:
 
-   script/plugin install git://github.com/josevalim/inherited_resources.git
+<pre><code>   script/plugin install git://github.com/josevalim/inherited_resources.git</code></pre>
 
 h2. rspec-rails <= 1.1.12 known bug
 
