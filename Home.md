@@ -1,0 +1,1 @@
+Welcome to the inherited_resources wiki!
