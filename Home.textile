@@ -1,6 +1,6 @@
 <h2>Inherited Resources</h2>
-License: MIT<br />
-Version: 0.7.2<br />
+License: MIT
+Version: 0.7.2
 
 h2. Description
 
