@@ -724,7 +724,6 @@ And they handle everything for you.
 
 
 
-<pre>
    # /posts/1/comments
 
    resource_url          # => /posts/1/comments/#{@comment.to_param}
@@ -765,7 +764,6 @@ And they handle everything for you.
 
    collection_url        # => /users
 
-</pre>
 
 
 The nice thing is that those urls are not guessed during runtime. They are
