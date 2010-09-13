@@ -332,15 +332,11 @@ Your controller:
 </code></pre>
 
 Then for each request:
-
-  /projects
-  #=> acts like a normal request, but returning 10 projects
-
-  /projects?featured=true
-  #=> calls the featured named scope and bring 10 featured projects
-
-  /projects?featured=true&by_methodology=agile&limit=20
-  #=> brings 20 featured projects with methodology agile
+<pre><code>
+/projects  # acts like a normal request, but returning 10 projects
+/projects?featured=true  # calls the featured named scope and bring 10 featured projects
+/projects?featured=true&by_methodology=agile&limit=20  # brings 20 featured projects with methodology agile
+</code></pre>
 
 You can retrieve the current scopes in use with :current_scopes method.
 In the last case, it would return:
