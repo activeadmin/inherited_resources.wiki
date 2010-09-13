@@ -101,9 +101,7 @@ Assuming that you have a PeopleController, but the resource is actually called U
 You can also specify a route_prefix for namespaced controllers:
 
    class Admin::PeopleController < InheritedResources::Base
-
      defaults :route_prefix => 'admin'
-
    end
 
 Then your named routes will be: 'admin_people_url', 'admin_person_url' and so on.
