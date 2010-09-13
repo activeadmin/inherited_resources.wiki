@@ -320,7 +320,7 @@ In the last case, it would return:
 Finally, let's suppose you store on the session how many projects the user sees
 per page. In such cases, you can give a proc as default value:
 
-   has_scope :limit, :default => proc{|c| c.session[:limit] || 10 }
+  has_scope :limit, :default => proc{|c| c.session[:limit] || 10 }
 
 h2. Belongs to
 
