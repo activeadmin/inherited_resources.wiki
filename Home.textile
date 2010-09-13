@@ -1,6 +1,6 @@
 h2. Inherited Resources
 
-Version: 0.7.2 / License: MIT
+Version: 0.8.0 / License: MIT
 
 h2. Description
 
@@ -84,6 +84,13 @@ In your views, you will get the following helpers:
 
 As you might expect, collection (@projects instance variable) is only available
 on index actions.
+
+If for some reason you cannot inherit from InheritedResources::Base, you can
+call inherit_resources or resource_controller in your controller class scope:
+
+  class AccountsController < ApplicationController
+    inherit_resources # or resource_controller
+  end
 
 h2. Overwriting defaults
 
