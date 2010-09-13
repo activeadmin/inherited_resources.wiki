@@ -301,35 +301,35 @@ Has Scope
 InheritedResources tries to integrate nicely with your model. In order to do so,
 it also is named_scope fluent. Let's suppose our Project model with the scopes:
 
-  class ProjectsController < ActiveRecord::Base
-    named_scope :featured, :conditions => { :featured => true }
-    named_scope :by_methodology, proc {|methodology| { :conditions => { :methodology => methodology } } }
-    named_scope :limit, proc{|limit| :limit => limit.to_i }
-  end
+   class ProjectsController < ActiveRecord::Base
+     named_scope :featured, :conditions => { :featured => true }
+     named_scope :by_methodology, proc {|methodology| { :conditions => { :methodology => methodology } } }
+     named_scope :limit, proc{|limit| :limit => limit.to_i }
+   end
 
 Your controller:
 
-  class ProjectsController < InheritedResources::Base
-    has_scope :featured, :boolean => true, :only => :index
-    has_scope :by_methodology
-    has_scope :limit, :default => 10
-  end
+   class ProjectsController < InheritedResources::Base
+     has_scope :featured, :boolean => true, :only => :index
+     has_scope :by_methodology
+     has_scope :limit, :default => 10
+   end
 
 Then for each request:
 
-  /projects
-  #=> acts like a normal request, but returning 10 projects
+   /projects
+   #=> acts like a normal request, but returning 10 projects
 
-  /projects?featured=true
-  #=> calls the featured named scope and bring 10 featured projects
+   /projects?featured=true
+   #=> calls the featured named scope and bring 10 featured projects
 
-  /projects?featured=true&by_methodology=agile&limit=20
-  #=> brings 20 featured projects with methodology agile
+   /projects?featured=true&by_methodology=agile&limit=20
+   #=> brings 20 featured projects with methodology agile
 
 You can retrieve the current scopes in use with :current_scopes method.
 In the last case, it would return:
 
-  { :featured => "true", :by_methodology => "agile", :limit => "20" }
+   { :featured => "true", :by_methodology => "agile", :limit => "20" }
 
 Finally, let's suppose you store on the session how many projects the user sees
 per page. In such cases, you can give a proc as default value:
