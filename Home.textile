@@ -98,9 +98,9 @@ Assuming that you have a PeopleController, but the resource is actually called U
      defaults :resource_class => User, :collection_name => 'users', :instance_name => 'user'
    end
 
-You can also specify a route_prefix for namespaced controllers:
+Namespaced controllers work out of the box, but if you need to specify a different route prefix, you can do the following:
 
-   class Admin::PeopleController < InheritedResources::Base
+   class Administrators::PeopleController < InheritedResources::Base
      defaults :route_prefix => 'admin'
    end
 
