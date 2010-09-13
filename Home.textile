@@ -421,6 +421,7 @@ When using polymorphic associations, you get some free helpers:
    parent_class    #=> Task
    parent          #=> @task
 </code></pre>
+
 h2. Optional belongs to
 
 Later you decide to create a view to show all comments, independent if they belong
