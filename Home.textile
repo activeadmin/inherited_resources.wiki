@@ -1,6 +1,6 @@
-Inherited Resources
-License: MIT
-Version: 0.1
+<h2>Inherited Resources</h2>
+License: MIT<br />
+Version: 0.1<br />
 
 Description
 -----------
@@ -320,6 +320,7 @@ URL Helpers
 When you use InheritedResources it creates some URL helpers for you.
 And they handle everything for you.
 
+<pre>
    # /posts/1/comments
    resource_url          # => /posts/1/comments/#{@comment.to_param}
    resource_url(comment) # => /posts/1/comments/#{comment.to_param}
@@ -340,6 +341,7 @@ And they handle everything for you.
    new_resource_url      # => /users/new
    edit_resource_url     # => /users/#{@user.to_param}/edit
    collection_url        # => /users
+</pre>
 
 The nice thing is that those urls are not guessed during runtime. They are
 all created when your application is loaded (except for polymorphic
