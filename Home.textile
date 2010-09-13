@@ -1,6 +1,6 @@
 <h2>Inherited Resources</h2>
 License: MIT<br />
-Version: 0.4<br />
+Version: 0.4.1<br />
 
 h2. Description
 
@@ -310,18 +310,18 @@ and we deal with it in the following way:
 
 This will handle all those urls properly:
 
-<pre><code>  /products/1
-  /categories/2/products/5
-  /brands/10/products/3
-  /user/13/products/11</code></pre>
+   /products/1
+   /categories/2/products/5
+   /brands/10/products/3
+   /user/13/products/11
 
 This is treated as a special type of polymorphic associations, thus all helpers
 are available. As you expect, when no parent is found, the helpers return:
 
-<pre><code>  parent?         #=> false
-  parent_type     #=> nil
-  parent_class    #=> nil
-  parent          #=> nil</code></pre>
+   parent?         #=> false
+   parent_type     #=> nil
+   parent_class    #=> nil
+   parent          #=> nil
 
 h2. Singletons
 
@@ -337,32 +337,38 @@ It will deal with everything again and hide the action :index from you.
 
 h2. URL Helpers
 
-When you use InheritedResources it creates some URL helpers. And they handle everything for you.
+When you use InheritedResources it creates some URL helpers. And they handle everything for you. :)
 
 <pre><code>   # /posts/1/comments
-   resource_url          # => /posts/1/comments/#{@comment.to_param}
-   resource_url(comment) # => /posts/1/comments/#{comment.to_param}
-   new_resource_url      # => /posts/1/comments/new
-   edit_resource_url     # => /posts/1/comments/#{@comment.to_param}/edit
-   collection_url        # => /posts/1/comments
+   resource_url               # => /posts/1/comments/#{@comment.to_param}
+   resource_url(comment)      # => /posts/1/comments/#{comment.to_param}
+   new_resource_url           # => /posts/1/comments/new
+   edit_resource_url          # => /posts/1/comments/#{@comment.to_param}/edit
+   edit_resource_url(comment) #=>  /posts/1/comments/#{comment.to_param}/edit
+   collection_url             # => /posts/1/comments
 
    # /projects/1/tasks
-   resource_url          # => /products/1/tasks/#{@task.to_param}
-   resource_url(task)    # => /products/1/tasks/#{task.to_param}
-   new_resource_url      # => /products/1/tasks/new
-   edit_resource_url     # => /products/1/tasks/#{@task.to_param}/edit
-   collection_url        # => /products/1/tasks
- 
-   # /users
-   resource_url          # => /users/#{@user.to_param}
-   resource_url(user)    # => /users/#{user.to_param}
-   new_resource_url      # => /users/new
-   edit_resource_url     # => /users/#{@user.to_param}/edit
-   collection_url        # => /users
-</pre></code>
+   resource_url               # => /products/1/tasks/#{@task.to_param}
+   resource_url(task)         # => /products/1/tasks/#{task.to_param}
+   new_resource_url           # => /products/1/tasks/new
+   edit_resource_url          # => /products/1/tasks/#{@task.to_param}/edit
+   edit_resource_url(task)    # => /products/1/tasks/#{task.to_param}/edit
+   collection_url             # => /products/1/tasks
 
-The nice thing is that those urls are not guessed during runtime. They are all created when your application is loaded (except for polymorphic
- associations, that relies on Rails polymorphic_url).
+   # /users
+   resource_url               # => /users/#{@user.to_param}
+   resource_url(user)         # => /users/#{user.to_param}
+   new_resource_url           # => /users/new
+   edit_resource_url          # => /users/#{@user.to_param}/edit
+   edit_resource_url(user)    # => /users/#{user.to_param}/edit
+   collection_url             # => /users</code></pre>
+
+Those urls helpers also accepts a hash as options, just as in named routes.
+
+<pre><code>   # /projects/1/tasks
+   collection_url(:page => 1, :limit => 10) #=> /products/1/tasks?page=1&limit=10</code></pre>
+
+Another nice thing is that those urls are not guessed during runtime. They are all created when your application is loaded (except for polymorphic associations, that relies on Rails polymorphic_url).
 
 h2. What's next
 
