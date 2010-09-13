@@ -14,12 +14,12 @@ h2. Installation
 
 Install Inherited Resources is very easy. It is stored in GitHub, so just run the following:
 
-<pre>gem sources -a http://gems.github.com
-sudo gem install josevalim-inherited_resources</pre>
+<pre><code>   gem sources -a http://gems.github.com
+   sudo gem install josevalim-inherited_resources</code></pre>
 
 If you want it as plugin, just do:
 
-<pre>script/plugin install git://github.com/josevalim/inherited_resources.git</pre>
+<pre><code>   script/plugin install git://github.com/josevalim/inherited_resources.git</code></pre>
 
 h2. rspec-rails <= 1.1.12 known bug
 
