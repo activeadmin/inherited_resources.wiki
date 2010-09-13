@@ -1,39 +1,53 @@
-<h2>Inherited Resources</h2>
+Inherited Resources
 License: MIT
 Version: 0.7.2
 
-h2. Description
+You can also read this README in pretty html at the GitHub project Wiki page:
 
-Inherited Resources speeds up development by making your controllers inherit all restful actions so you just have to focus on what is important. It makes your controllers more powerful and cleaner at the same time.
+  http://wiki.github.com/josevalim/inherited_resources
 
-Plus, making your controllers follow a pattern, it helps you to write better code by following fat models and skinny controllers convention.
+Description
+-----------
+
+Inherited Resources speeds up development by making your controllers inherit
+all restful actions so you just have to focus on what is important. It makes
+your controllers more powerful and cleaner at the same time.
+
+Plus, making your controllers follow a pattern, it helps you to write better
+code by following fat models and skinny controllers convention.
 
 Inherited Resources is tested and compatible with Rails 2.2.x and Rails 2.3.x.
 
-h2. Installation
+keywords: resources, controller, singleton, belongs_to, polymorphic, named_scope and I18n
 
-Install Inherited Resources is very easy. It is stored in GitHub, so just run the following:
+Installation
+------------
 
-<pre><code>  gem sources -a http://gems.github.com
-  sudo gem install josevalim-inherited_resources</code></pre>
+Install Inherited Resources is very easy. It is stored in GitHub, so just run
+the following:
+
+   gem sources -a http://gems.github.com
+   sudo gem install josevalim-inherited_resources
 
 If you want it as plugin, just do:
 
-<pre><code>  script/plugin install git://github.com/josevalim/inherited_resources.git</code></pre>
+   script/plugin install git://github.com/josevalim/inherited_resources.git
 
-h2. rspec-rails <= 1.1.12 known bug
+rspec-rails <= 1.1.12 known bug
+-------------------------------
 
 InheritedResources has a known bug with rspec-rails. Please upgrade your rspec
 version or use the fix which ships with InheritedResources:
 
-<pre><code>  require 'inherited_resources/spec'</code></pre>
+  require 'inherited_resources/spec'
 
-h2. Basic Usage
+Basic Usage
+-----------
 
 To use Inherited Resources you just have to inherit (duh) it:
 
-<pre><code>   class ProjectsController < InheritedResources::Base
-   end</code></pre>
+   class ProjectsController < InheritedResources::Base
+   end
 
 And all actions are defined and working, check it! Your projects collection
 (in the index action) is still available in the instance variable @projects
@@ -41,17 +55,17 @@ and your project resource (all other actions) is available as @ project.
 
 The next step is to define which mime types this controller provides:
 
-<pre><code>   class ProjectsController < InheritedResources::Base
+   class ProjectsController < InheritedResources::Base
      respond_to :html, :xml, :json
-   end</code></pre>
+   end
 
 You can also specify them based per action:
 
-<pre><code>   class ProjectsController < InheritedResources::Base
+   class ProjectsController < InheritedResources::Base
      respond_to :html, :xml, :json
      respond_to :js, :only => :create
      respond_to :iphone, :except => [ :edit, :update ]
-   end</code></pre>
+   end
 
 For each request, it first checkes if the "controller/action.format" file is
 available (for example "projects/create.xml") and if it's not, it checks if
@@ -79,7 +93,8 @@ In your views, you will get the following helpers:
 As you might expect, collection (@projects instance variable) is only available
 on index actions.
 
-h2. Overwriting defaults
+Overwriting defaults
+--------------------
 
 Whenever you inherit from InheritedResources, several defaults are assumed.
 For example you can have an AccountsController to account management while the
@@ -120,7 +135,7 @@ and scopes (more about this below).
 
 InheritedResources also introduces another method called begin_of_association_chain.
 It's mostly used when you want to create resources based on the @current_user and
-you have urls like "account/projects". In such cases, so you have to do
+you have urls like "account/projects". In such cases, you have to do
 @current_user.projects.find or @current_user.projects.build in your actions.
 
 You can deal with it just doing:
@@ -132,7 +147,8 @@ You can deal with it just doing:
        end
    end
 
-h2. Overwriting actions
+Overwriting actions
+-------------------
 
 Let's suppose that after destroying a project you want to redirect to your
 root url instead of redirecting to projects url. You just have to do:
@@ -159,13 +175,13 @@ That's why all methods have aliases. So this is equivalent:
      end
    end
 
-Even more, since most of the times when you change a :create, :update or :destroy
+Even more, since most of the times when you change a create, update or destroy
 action is because you want to to change to where it redirects, a shortcut is
 provided. So you can do:
 
    class ProjectsController < InheritedResources::Base
      def destroy
-       destroy!(root_url)
+       destroy!{ root_url }
      end
    end
 
@@ -215,7 +231,8 @@ give a block that expects two arguments, the first will be executed only in
 success scenarios and the second in failure scenarios. You keep everything
 clean and organized inside the same action.
 
-h2. Flash messages and I18n
+Flash messages and I18n
+-----------------------
 
 Flash messages are powered by I18n api. It checks for messages in the following
 order:
@@ -270,15 +287,16 @@ can add to your application controller:
      { :resource_name => resource_class.human_name.downcase }
   end
 
-Finally, if your controller is namespaced, for example Admin::ProjectsController, the
-messages will be checked in the following order:
+Finally, if your controller is namespaced, for example Admin::ProjectsController,
+the messages will be checked in the following order:
 
    flash.admin.projects.create.notice
    flash.admin.actions.create.notice
    flash.projects.create.notice
    flash.actions.create.notice
 
-h2. Has scope
+Has Scope
+---------
 
 InheritedResources tries to integrate nicely with your model. In order to do so,
 it also is named_scope fluent. Let's suppose our Project model with the scopes:
@@ -316,9 +334,10 @@ In the last case, it would return:
 Finally, let's suppose you store on the session how many projects the user sees
 per page. In such cases, you can give a proc as default value:
 
-  has_scope :limit, :default => proc{|c| c.session[:limit] || 10 }
+   has_scope :limit, :default => proc{|c| c.session[:limit] || 10 }
 
-h2. Belongs to
+Belongs to
+----------
 
 Finally, our Projects are going to get some Tasks. Then you create a
 TasksController and do:
@@ -338,7 +357,8 @@ customize how InheritedResources find your projects:
 It also accepts :route_name, :parent_class and :instance_name as options.
 Check the lib/inherited_resources/class_methods.rb for more.
 
-h2. Nested belongs to
+Nested belongs to
+-----------------
 
 Now, our Tasks get some Comments and you need to nest even deeper. Good
 practices says that you should never nest more than two resources, but sometimes
@@ -365,7 +385,8 @@ Warning: calling several belongs_to is the same as nesting them:
 
 In other words, the code above is the same as calling nested_belongs_to.
 
-h2. Polymorphic belongs to
+Polymorphic belongs to
+----------------------
 
 We can go even further. Let's suppose our Projects can now have Files, Messages
 and Tasks, and they are all commentable. In this case, the best solution is to
@@ -390,7 +411,6 @@ The url in such cases can be:
    /project/1/file/11/comments
    /project/1/message/9/comments
 
-
 When using polymorphic associations, you get some free helpers:
 
    parent?         #=> true
@@ -398,7 +418,8 @@ When using polymorphic associations, you get some free helpers:
    parent_class    #=> Task
    parent          #=> @task
 
-h2. Optional belongs to
+Optional belongs to
+-------------------
 
 Later you decide to create a view to show all comments, independent if they belong
 to a task, file or message. You can reuse your polymorphic controller just doing:
@@ -423,7 +444,8 @@ are available. As you expect, when no parent is found, the helpers return:
    parent_class    #=> nil
    parent          #=> nil
 
-h2. Singletons
+Singletons
+----------
 
 Now we are going to add manager to projects. We say that Manager is a singleton
 resource because a Project has just one manager. You should declare it as
@@ -439,12 +461,13 @@ option.
 
 It will deal with everything again and hide the action :index from you.
 
-h2. URL Helpers
+URL Helpers
+-----------
 
 When you use InheritedResources it creates some URL helpers.
 And they handle everything for you. :)
 
-<pre><code>   # /posts/1/comments
+   # /posts/1/comments
    resource_url               # => /posts/1/comments/#{@comment.to_param}
    resource_url(comment)      # => /posts/1/comments/#{comment.to_param}
    new_resource_url           # => /posts/1/comments/new
@@ -466,7 +489,7 @@ And they handle everything for you. :)
    new_resource_url           # => /users/new
    edit_resource_url          # => /users/#{@user.to_param}/edit
    edit_resource_url(user)    # => /users/#{user.to_param}/edit
-   collection_url             # => /users</code></pre>
+   collection_url             # => /users
 
 Those urls helpers also accepts a hash as options, just as in named routes.
 
@@ -477,9 +500,11 @@ Another nice thing is that those urls are not guessed during runtime. They are
 all created when your application is loaded (except for polymorphic
 associations, that relies on Rails polymorphic_url).
 
-h2. Bugs and Feedback
+Bugs and Feedback
+-----------------
 
-If you discover any bugs, please send an e-mail to jose.valim@gmail.com If you just want to give some positive feedback or drop a line, that's fine too!
+If you discover any bugs, please send an e-mail to jose.valim@gmail.com
+If you just want to give some positive feedback or drop a line, that's fine too!
 
-Copyright (c) 2009 José Valim<br />
+Copyright (c) 2009 José Valim
 http://josevalim.blogspot.com/
