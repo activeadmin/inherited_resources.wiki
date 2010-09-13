@@ -1,20 +1,23 @@
-Description
+<h2>Inherited Resources
+</h2>
+License: MIT
+<br />
+Version: 0.2.0
+<br />
 
------------
+
+h2. Description
 
 
 
 Inherited Resources speeds up development by making your controllers inherit
-
-all restful actions so you just have to focus on what is important. It makes
-
-your controllers more powerful and cleaner at the same time.
+ all restful actions so you just have to focus on what is important. It makes
+ your controllers more powerful and cleaner at the same time.
 
 
 
 Plus, making your controllers follow a pattern, it helps you to write better
-
-code by following fat models and skinny controllers convention.
+ code by following fat models and skinny controllers convention.
 
 
 
@@ -26,15 +29,12 @@ keywords: resources, controller, singleton, belongs_to, polymorphic and I18n
 
 
 
-Installation
-
-------------
+h2. Installation
 
 
 
 Install Inherited Resources is very easy. It is stored in GitHub, so just run
-
-the following:
+ the following:
 
 
 
@@ -52,9 +52,7 @@ If you want it as plugin, just do:
 
 
 
-Basic Usage
-
------------
+h2. Basic Usage
 
 
 
@@ -69,10 +67,8 @@ To use Inherited Resources you just have to inherit (duh) it:
 
 
 And all actions are defined and working, check it! Your projects collection
-
-(in the index action) is still available in the instance variable @projects
-
-and your project resource (all other actions) is available as @ project.
+ (in the index action) is still available in the instance variable @projects
+ and your project resource (all other actions) is available as @ project.
 
 
 
@@ -105,20 +101,15 @@ You can also specify them based per action:
 
 
 Let's take a request on create with :rjs as example of how it works. After the
-
-action is processed, it will check if the view "projects/create.js.rjs" exist.
-
-If it does exist, it will render it, otherwise it will check if the resource
-
-@project respond to :to_js. If it is true, it will render the result of :to_js,
-
-otherwise it will render a 404.
+ action is processed, it will check if the view "projects/create.js.rjs" exist.
+ If it does exist, it will render it, otherwise it will check if the resource
+ @project respond to :to_js. If it is true, it will render the result of :to_js,
+ otherwise it will render a 404.
 
 
 
 Another option is to specify which actions the controller will inherit from
-
-the InheritedResources::Base:
+ the InheritedResources::Base:
 
 
 
@@ -155,28 +146,23 @@ In your views, you will get the following helpers:
 
 
 As you might expect, collection (@projects instance variable) is only available
-
-on index actions.
-
+ on index actions.
 
 
-Overwriting defaults
 
---------------------
+h2. Overwriting defaults
 
 
 
 Now that you learned the default behavior and basic configuration, let's see
-
-how to extend it.
+ how to extend it.
 
 
 
 Assuming that you have a PeopleController, but the resource is actually called
 
 User, you could overwrite the resource name, collection name and instance name
-
-just doing:
+ just doing:
 
 
 
@@ -189,8 +175,7 @@ just doing:
 
 
 Further extensions is done by overwriting two methods. Let's suppose you want
-
-to add pagination to your projects collection:
+ to add pagination to your projects collection:
 
 
 
@@ -227,18 +212,14 @@ In this case you could just have done:
 
 
 But you should get used if end_of_association_chain. When you have nested
-
-resources it's very handy and it will deal with all nesting stuff. It was first
-
-introduced in resource_controller by Jamis Golick and we will talk more about it
-
-soon.
+ resources it's very handy and it will deal with all nesting stuff. It was first
+ introduced in resource_controller by Jamis Golick and we will talk more about it
+ soon.
 
 
 
 On the other hand, if you just added pretty urls for in your ProjectsController
-
-(/projects/my-project-name), you can overwrite how projects are being found by:
+ (/projects/my-project-name), you can overwrite how projects are being found by:
 
 
 
@@ -257,22 +238,18 @@ On the other hand, if you just added pretty urls for in your ProjectsController
 
 
 And now since you is acquainted to end_of_association_chain let's meet its
-
-twin brother: begin_of_association_chain.
+ twin brother: begin_of_association_chain.
 
 
 
 It's mostly used when you want to create resources based on the @current_user.
-
-In such cases, you don't have your @current_user in the url, but in the session.
+ In such cases, you don't have your @current_user in the url, but in the session.
 
 
 
 This is usually when you have urls like "account/projects" and you have to do
-
-@current_user.projects.find or @current_user.projects.build in your actions.
-
-You can deal with it just doing:
+ @current_user.projects.find or @current_user.projects.build in your actions.
+ You can deal with it just doing:
 
 
 
@@ -290,15 +267,12 @@ You can deal with it just doing:
 
 
 
-Overwriting actions
-
--------------------
+h2. Overwriting actions
 
 
 
 Let's suppose that after destroying a project you want to redirect to your
-
-root url instead of redirecting to projects url. You just have to do:
+ root url instead of redirecting to projects url. You just have to do:
 
 
 
@@ -319,16 +293,13 @@ root url instead of redirecting to projects url. You just have to do:
 
 
 You are opening your action and giving the parent action a new behavior. No
-
-tricks, no DSL, just Ruby.
+ tricks, no DSL, just Ruby.
 
 
 
 On the other hand, I have to agree that calling super is the right thing but
-
-is not very readable. That's why all methods have aliases. So this is
-
-equivalent:
+ is not very readable. That's why all methods have aliases. So this is
+ equivalent:
 
 
 
@@ -349,8 +320,7 @@ equivalent:
 
 
 Now let's suppose that before create a project you have to do something special
-
-but you don't want to create a before filter for it:
+ but you don't want to create a before filter for it:
 
 
 
@@ -371,18 +341,14 @@ but you don't want to create a before filter for it:
 
 
 Yeap, that simple! The nice part is since you already set the instance variable
-
-@project, it will not do it again and overwrite your @project with something
-
-special. :)
+ @project, it will not do it again and overwrite your @project with something
+ special. :)
 
 
 
 Before we finish this topic, we should talk about one more thing: "success/failure
-
-blocks". Let's suppose that when we update our project, in case of failure, we
-
-want to redirect to the project url instead of re-rendering the edit template.
+ blocks". Let's suppose that when we update our project, in case of failure, we
+ want to redirect to the project url instead of re-rendering the edit template.
 
 
 
@@ -411,8 +377,7 @@ Our first attempt to do this would be:
 
 
 Looks to verbose, right? (Maybe it reminds you of something! :P)
-
-But this is Ruby and we can actually do:
+. But this is Ruby and we can actually do:
 
 
 
@@ -433,26 +398,19 @@ But this is Ruby and we can actually do:
 
 
 Much better! So explaning everything: when you give a block which expects one
-
-argument it will be executed in both scenarios: success and failure. But If you
-
-give a block that expects two arguments, the first will be executed only in
-
-success scenarios and the second in failure scenarios. You keep everything
-
-clean and organized inside the same action.
+ argument it will be executed in both scenarios: success and failure. But If you
+ give a block that expects two arguments, the first will be executed only in
+ success scenarios and the second in failure scenarios. You keep everything
+ clean and organized inside the same action.
 
 
 
-Flash messages and I18n
-
------------------------
+h2. Flash messages and I18n
 
 
 
 Flash messages are powered by I18n api. It checks for messages in the following
-
-order:
+ order:
 
 
 
@@ -463,10 +421,8 @@ order:
 
 
 If none is available, a default message in english set. Let's have a break from
-
-projects and talk about CarsController. So in a create action, it will check for
-
-flash messages in the following order:
+ projects and talk about CarsController. So in a create action, it will check for
+ flash messages in the following order:
 
 
 
@@ -477,16 +433,13 @@ flash messages in the following order:
 
 
 The status can be :notice (when the object can be created, updated
-
-or destroyed with success) or :error (when the objecy cannot be created
-
-or updated).
+ or destroyed with success) or :error (when the objecy cannot be created
+ or updated).
 
 
 
 Those messages are interpolated by using the resource class human name, which 
-
-is also localized and it means you can set:
+ is also localized and it means you can set:
 
 
 
@@ -505,10 +458,8 @@ It will replace {{resource}} for Car properly.
 
 
 But sometimes, flash messages are not that simple. Going back
-
-to cars example, you might want to say the brand of the car when it's
-
-updated. Well, that's easy also:
+ to cars example, you might want to say the brand of the car when it's
+ updated. Well, that's easy also:
 
 
 
@@ -523,8 +474,7 @@ updated. Well, that's easy also:
 
 
 Since :car_name is not available for interpolation by default, you have
-
-to overwrite interpolation_options.
+ to overwrite interpolation_options.
 
 
 
@@ -544,15 +494,12 @@ Then you will finally have:
 
 
 
-Belongs to
-
-----------
+h2. Belongs to
 
 
 
 Finally, our Projects are going to get some Tasks. Then you create a
-
-TasksController and do:
+ TasksController and do:
 
 
 
@@ -565,10 +512,8 @@ TasksController and do:
 
 
 belongs_to accepts several options to be able to configure the association.
-
-Remember that our projects have pretty urls? So if you thought that url like
-
-/projects/:project_title/tasks would be a problem, I can assure you it won't:
+ Remember that our projects have pretty urls? So if you thought that url like
+ /projects/:project_title/tasks would be a problem, I can assure you it won't:
 
 
 
@@ -584,17 +529,13 @@ Check belongs_to file for more customization. :)
 
 
 
-Nested belongs to
-
------------------
+h2. Nested belongs to
 
 
 
 Now, our Tasks get some Comments and you need to nest even deeper. Good
-
-practices says that you should never nest more than two resources, but sometimes
-
-you have to for security reasons. So this is an example of how you can do it:
+ practices says that you should never nest more than two resources, but sometimes
+ you have to for security reasons. So this is an example of how you can do it:
 
 
 
@@ -607,8 +548,7 @@ you have to for security reasons. So this is an example of how you can do it:
 
 
 nested_belongs_to is actually just an alias to belongs_to created to make clear
-
-what is happening. You can also declare nested_belongs_to like this:
+ what is happening. You can also declare nested_belongs_to like this:
 
 
 
@@ -624,15 +564,12 @@ what is happening. You can also declare nested_belongs_to like this:
 
 
 
-Polymorphic belongs to
-
-----------------------
+h2. Polymorphic belongs to
 
 
 
 Now let's go even further. Our Projects is getting some Files and Messages
-
-besides Tasks, and they are all commentable:
+ besides Tasks, and they are all commentable:
 
 
 
@@ -675,28 +612,22 @@ When using polymorphic associations, you get some free helpers:
 
 
 Polymorphic controller is another great idea by James Golick and he also uses
-
-that on resource_controller.
-
+ that on resource_controller.
 
 
-Singletons
 
-----------
+h2. Singletons
 
 
 
 Now we are going to add manager to projects. We say that Manager is a singleton
-
-resource because a Project has just one manager. You should declare it as
-
-has_one (or resource) in your routes.
+ resource because a Project has just one manager. You should declare it as
+ has_one (or resource) in your routes.
 
 
 
 To declare an association as singleton, you just have to give the :singleton
-
-option.
+ option.
 
 
 
@@ -712,15 +643,12 @@ It will deal with everything again and hide the action :index from you.
 
 
 
-URL Helpers
-
------------
+h2. URL Helpers
 
 
 
-When you use InheritedResources it creates some URL helpers for you.
-
-And they handle everything for you.
+When you use InheritedResources it creates some URL helpers.
+ And they handle everything for you.
 
 
 
@@ -767,37 +695,29 @@ And they handle everything for you.
 
 
 The nice thing is that those urls are not guessed during runtime. They are
-
-all created when your application is loaded (except for polymorphic
-
-associations, that relies on Rails polymorphic_url).
+ all created when your application is loaded (except for polymorphic
+ associations, that relies on Rails polymorphic_url).
 
 
 
-What's next
-
------------
+h2. What's next
 
 
 
 I'm working on generators and some nice things to speed up and make easier
-
-your controllers tests with mocking and stubs. :)
-
+ your controllers tests with mocking and stubs. :)
 
 
-Bugs and Feedback
 
------------------
+h2. Bugs and Feedback
 
 
 
 If you discover any bugs, please send an e-mail to jose.valim@gmail.com
-
-If you just want to give some positive feedback or drop a line, that's fine too!
-
+ If you just want to give some positive feedback or drop a line, that's fine too!
 
 
-Copyright (c) 2009 José Valim
+
+Copyright (c) 2009 José Valim<br />
 
 http://josevalim.blogspot.com/
