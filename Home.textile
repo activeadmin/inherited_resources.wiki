@@ -32,8 +32,8 @@ h2. Basic Usage
 
 To use Inherited Resources you just have to inherit (duh) it:
 
-   class ProjectsController < InheritedResources::Base
-   end
+<pre><code>   class ProjectsController < InheritedResources::Base
+   end</code></pre>
 
 And all actions are defined and working, check it! Your projects collection
 (in the index action) is still available in the instance variable @projects
@@ -41,17 +41,17 @@ and your project resource (all other actions) is available as @ project.
 
 The next step is to define which mime types this controller provides:
 
-   class ProjectsController < InheritedResources::Base
+<pre><code>   class ProjectsController < InheritedResources::Base
      respond_to :html, :xml, :json
-   end
+   end</code></pre>
 
 You can also specify them based per action:
 
-   class ProjectsController < InheritedResources::Base
+<pre><code>   class ProjectsController < InheritedResources::Base
      respond_to :html, :xml, :json
      respond_to :js, :only => :create
      respond_to :iphone, :except => [ :edit, :update ]
-   end
+   end</code></pre>
 
 For each request, it first checkes if the "controller/action.format" file is
 available (for example "projects/create.xml") and if it's not, it checks if
