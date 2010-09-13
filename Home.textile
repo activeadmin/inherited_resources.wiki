@@ -1,6 +1,6 @@
 h2. Inherited Resources
 
-Version: 0.8.5 / License: MIT
+Version: 0.9.0 / License: MIT
 
 h2. Description
 
@@ -232,6 +232,24 @@ argument it will be executed in both scenarios: success and failure. But If you
 give a block that expects two arguments, the first will be executed only in
 success scenarios and the second in failure scenarios. You keep everything
 clean and organized inside the same action.
+
+h2. Some DSL
+
+For those DSL lovers, InheritedResources won't leave you alone. You can overwrite
+your success/failure blocks straight from your class binding. For it, you just
+need to add a DSL block to your application controller:
+
+<pre><code>    class ApplicationController < ActionController::Base
+      include InheritedResources::DSL
+    end</code></pre>
+
+And then you can rewrite the last example as:
+
+<pre><code>    class ProjectsController < InheritedResources::Base
+      update! do |success, failure|
+        failure.html { redirect_to project_url(@project) }
+      end
+    end</code></pre>
 
 h2. Flash messages and I18n
 
