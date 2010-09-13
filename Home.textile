@@ -1,6 +1,6 @@
 h2. Inherited Resources
 
-Version: 0.8.0 / License: MIT
+Version: 0.8.5 / License: MIT
 
 h2. Description
 
@@ -26,13 +26,6 @@ the following:
 If you want it as plugin, just do:
 
    script/plugin install git://github.com/josevalim/inherited_resources.git
-
-h2. rspec-rails <= 1.1.12 known bug
-
-InheritedResources has a known bug with rspec-rails. Please upgrade your rspec
-version or use the fix which ships with InheritedResources:
-
-  require 'inherited_resources/spec'
 
 h2. Basic Usage
 
@@ -100,7 +93,7 @@ For example you can have an AccountsController to account management while the
 resource is an User:
 <pre><code>
    class AccountsController < InheritedResources::Base
-     defaults :resource_class => User, :collection_name, 'users', :instance_name => 'user'
+     defaults :resource_class => User, :collection_name => 'users', :instance_name => 'user'
    end
 </code></pre>
 
@@ -315,7 +308,7 @@ h2. Has Scope
 InheritedResources tries to integrate nicely with your model. In order to do so,
 it also is named_scope fluent. Let's suppose our Project model with the scopes:
 <pre><code>
-  class ProjectsController < ActiveRecord::Base
+  class Project < ActiveRecord::Base
     named_scope :featured, :conditions => { :featured => true }
     named_scope :by_methodology, proc {|methodology| { :conditions => { :methodology => methodology } } }
     named_scope :limit, proc{|limit| :limit => limit.to_i }
@@ -380,7 +373,7 @@ you have to for security reasons. So this is an example of how you can do it:
      nested_belongs_to :project, :task
    end
 </code></pre>
-If you need to configure any of these belongs to, you can nested them using blocks:
+If you need to configure any of these belongs to, you can nest them using blocks:
 <pre><code>
    class CommentsController < InheritedResources::Base
      belongs_to :project, :finder => :find_by_title!, :param => :project_title do
