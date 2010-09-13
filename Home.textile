@@ -446,6 +446,7 @@ are available. As you expect, when no parent is found, the helpers return:
    parent_class    #=> nil
    parent          #=> nil
 </code></pre>
+
 h2. Singletons
 
 Now we are going to add manager to projects. We say that Manager is a singleton
