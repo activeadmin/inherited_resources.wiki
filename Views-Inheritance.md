@@ -15,3 +15,9 @@ Source: http://github.com/fredwu/inherited_resources_views
 Inherited Views is a thin addition to the Inherited Resources project adding default html views which can be later customized on a per controller basis or globally for your rails app. It depends on Inherited Resources, Formtastic and WillPaginate.
 
 Source: http://github.com/gregbell/inherited_views
+
+## Render Inheritable
+
+Render Inheritable allows one to generally inherit or override single templates for controller hierarchies. If a template is not found in the current view folder, it is looked up in the parent controller's view folder. There are no other dependencies except for Rails 3.
+
+Source: http://github.com/codez/render_inheritable
