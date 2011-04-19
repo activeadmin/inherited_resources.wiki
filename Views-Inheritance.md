@@ -2,7 +2,7 @@
 
 Sometimes just DRY the controllers is not enough, if you need to DRY up your views, a lot of the resources often share the same views, wouldn't it be nice to have view files DRY'ed too? You can!
 
-In Rails 3.1, this will be a Rails feature, but if you need to use a previous version, there are currently two projects do just that:
+In Rails 3.1, this will be a Rails feature, but if you need to use a previous version, there are currently three projects do just that:
 
 ## Inherited Resources Views
 
