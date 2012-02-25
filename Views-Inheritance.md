@@ -10,6 +10,8 @@ Inherited Resources Views is an extremely easy to use plugin to DRY the views as
 
 Source: [http://github.com/fredwu/inherited_resources_views](http://github.com/fredwu/inherited_resources_views)
 
+**NOTE: This project is marked as abandoned on the gitHub page**
+
 ## Inherited Views
 
 Inherited Views is a thin addition to the Inherited Resources project adding default html views which can be later customized on a per controller basis or globally for your rails app. It depends on Inherited Resources, Formtastic and WillPaginate.
