@@ -10,7 +10,7 @@ Inherited Resources Views is an extremely easy to use plugin to DRY the views as
 
 Source: [http://github.com/fredwu/inherited_resources_views](http://github.com/fredwu/inherited_resources_views)
 
-**NOTE: This project is marked as abandoned on the gitHub page**
+**NOTE: This project is marked as abandoned on the gitHub page (http://stillmaintained.com/fredwu/inherited_resources_views)**
 
 ## Inherited Views
 
