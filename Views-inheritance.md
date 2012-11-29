@@ -1,1 +1,0 @@
-Would be cool if **this section** were not **editable** by **everyone** !!
