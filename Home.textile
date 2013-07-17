@@ -1,3 +1,4 @@
 h2. Extra resources
 
 "Views Inheritance":https://github.com/josevalim/inherited_resources/wiki/Views-inheritance
+"Integrate Inherited Resources with Authority":https://coderwall.com/p/tp5sig
